@@ -19,21 +19,8 @@ export interface BookingSlot {
 export interface CustomerDetails {
   fullName: string;
   phone: string;
-  email: string;
-  teamName: string;
-  playerCount: string;
-  notes: string;
-}
-
-export interface BookingReview {
-  dateISO: string; // YYYY-MM-DD
-  weekday: string;
-  dateDisplay: string;
-  slot: BookingSlot;
-  durationLabel: string;
-  priceBDT: number;
-  customer: CustomerDetails;
-  reference: string;
+  bkashTrxId: string;
+  paymentScreenshotName: string;
 }
 
 export type BookingStep = 1 | 2 | 3 | 4 | 5;

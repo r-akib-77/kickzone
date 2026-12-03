@@ -14,6 +14,13 @@ export const KICKZONE = {
     display: "01973-613818",
     telHref: "tel:+8801973613818",
   },
+  whatsapp: {
+    // International format without the leading "+" for wa.me links.
+    number: "8801973613818",
+    display: "01973-613818",
+    defaultMessage:
+      "Hi Kick-Zone! I'd like to check slot availability and book a football session.",
+  },
   socials: {
     facebook: "https://www.facebook.com/kickzonemirpur",
     instagram: "https://www.instagram.com/Kz.Kickzone",
@@ -21,6 +28,8 @@ export const KICKZONE = {
   currency: "BDT",
   currencySymbol: "৳",
   timeZone: "Asia/Dhaka",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://kickzone-2sm.pages.dev",
 
   // ---- Fixed business rule: every booking is exactly 90 minutes ----
   bookingDurationMinutes: 90 as const,
@@ -33,7 +42,7 @@ export const KICKZONE = {
   nightStartsAt: "17:00",
   sessionPriceLabel: "from ৳2,500",
   priceNote:
-    "Official slot-chart prices — day slots (1–7) ৳2,500, night slots (8–14) ৳4,000. Contact Kick-Zone at 01973-613818 to confirm.",
+    "Slot-chart prices — day slots (1–7) ৳2,500, night slots (8–14) ৳4,000. Contact or WhatsApp Kick-Zone at 01973-613818 to confirm availability.",
 
   // Official daily timetable from the Kick-Zone slot chart (14 fixed 90-min slots).
   // Slot 12 ends after midnight; slots 13–14 run after midnight.
@@ -57,11 +66,7 @@ export const KICKZONE = {
     { start: "02:00", end: "03:30" }, // 14 Night (next day)
   ],
   hoursNote:
-    "Open daily 6:00 AM – 3:30 AM (14 fixed slots) per the official Kick-Zone slot chart.",
-
-  // Illustrative demo-unavailable slot start times (24h "HH:MM").
-  // These are static examples; per-date variation is generated deterministically in lib.
-  illustrativeUnavailableStarts: ["12:00", "18:30"],
+    "Open daily 6:00 AM – 3:30 AM · 14 fixed 90-minute slots.",
 
   facilities: [
     {

@@ -59,7 +59,7 @@ export default function HomePage() {
                 <span className="h-2 w-2 rounded-full bg-[#39FF14]" /> 90-min sessions
               </span>
               <span className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#39FF14]" /> {KICKZONE.sessionPriceLabel} illustrative
+                <span className="h-2 w-2 rounded-full bg-[#39FF14]" /> {KICKZONE.sessionPriceLabel}
               </span>
               <a href={KICKZONE.phone.telHref} className="flex items-center gap-1.5 font-bold text-white hover:text-[#39FF14]">
                 <Phone size={15} /> {KICKZONE.phone.display}

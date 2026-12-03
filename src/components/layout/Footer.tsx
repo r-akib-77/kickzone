@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Phone, Facebook, Instagram, MapPin } from "lucide-react";
 import { KICKZONE } from "@/config/kickzone";
 import { formatBDT } from "@/lib/booking/pricing";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export default function Footer() {
   return (
@@ -23,8 +25,8 @@ export default function Footer() {
             Outdoor football turf at {KICKZONE.location.full}. Bring your squad,
             pick a 90-minute slot, and own the pitch.
           </p>
-          <p className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-            Demo website — illustrative prices &amp; hours. Call to confirm.
+          <p className="mt-3 text-xs leading-relaxed text-[#A5ADB4]">
+            {KICKZONE.hoursNote}
           </p>
         </div>
 
@@ -51,6 +53,16 @@ export default function Footer() {
                 <Phone size={16} className="text-[#39FF14]" /> {KICKZONE.phone.display}
               </a>
             </li>
+            <li>
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 hover:text-[#39FF14]"
+              >
+                <WhatsAppIcon className="h-4 w-4 text-[#39FF14]" /> WhatsApp
+              </a>
+            </li>
             <li className="flex gap-3 pt-1">
               <a href={KICKZONE.socials.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="rounded-lg border border-[#2B3237] p-2 hover:border-[#39FF14] hover:text-[#39FF14]">
                 <Facebook size={18} />
@@ -67,7 +79,10 @@ export default function Footer() {
           <div className="mt-3 rounded-xl border border-[#2B3237] bg-[#171B1E] p-4">
             <p className="font-sport text-2xl font-black text-[#39FF14]">90 MIN</p>
             <p className="text-sm text-[#A5ADB4]">Match Duration: 1 Hour 30 Minutes</p>
-            <p className="mt-1 text-sm font-bold text-white">Day {formatBDT(KICKZONE.daySessionPriceBDT)} · Night {formatBDT(KICKZONE.nightSessionPriceBDT)} <span className="font-normal text-[#A5ADB4]">/ session (illustrative)</span></p>
+            <p className="mt-1 text-sm font-bold text-white">
+              Day {formatBDT(KICKZONE.daySessionPriceBDT)} · Night {formatBDT(KICKZONE.nightSessionPriceBDT)}{" "}
+              <span className="font-normal text-[#A5ADB4]">/ session</span>
+            </p>
             <Link href="/book" className="btn-neon mt-3 block rounded-full px-4 py-2.5 text-center text-sm">
               Book Your Slot
             </Link>
@@ -75,7 +90,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-[#2B3237] py-5 text-center text-xs text-[#A5ADB4]">
-        © {new Date().getFullYear()} {KICKZONE.businessName}, {KICKZONE.location.short}. Demo only — no real booking is created on this site.
+        © {new Date().getFullYear()} {KICKZONE.businessName}, {KICKZONE.location.short}. All rights reserved.
       </div>
     </footer>
   );

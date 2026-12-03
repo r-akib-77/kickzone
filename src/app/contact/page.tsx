@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone, MapPin, Facebook, Instagram, ArrowRight, Clock } from "lucide-react";
 import { KICKZONE } from "@/config/kickzone";
+import { to12hDisplay } from "@/lib/booking/availability";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "Contact | Kick-Zone Mirpur 12",
-  description: "Contact Kick-Zone Mirpur 12 Dhaka — phone, socials, map.",
+  description: "Contact Kick-Zone Mirpur 12, Dhaka — call or message on WhatsApp, get directions, and follow the venue on social media.",
 };
 
 export default function ContactPage() {
@@ -14,7 +17,8 @@ export default function ContactPage() {
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#39FF14]">Contact</p>
       <h1 className="font-sport mt-2 text-3xl font-black sm:text-4xl">TALK TO KICK-ZONE.</h1>
       <p className="mt-2 max-w-2xl text-[#A5ADB4]">
-        This demo site does not send enquiries anywhere. To make a real booking, call or message Kick-Zone directly.
+        Call or message Kick-Zone on WhatsApp to book your slot, ask about availability,
+        or plan your next match.
       </p>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -25,13 +29,21 @@ export default function ContactPage() {
               <MapPin size={16} className="text-[#39FF14]" /> {KICKZONE.location.full}
             </p>
             <p className="mt-1 flex items-center gap-2 text-sm text-[#A5ADB4]">
-              <Clock size={16} className="text-[#39FF14]" /> Open daily: 6:00 AM – 3:30 AM
+              <Clock size={16} className="text-[#39FF14]" /> Open daily: {to12hDisplay(KICKZONE.openingTime)} – {to12hDisplay(KICKZONE.closingTime)}
             </p>
             <a
               href={KICKZONE.phone.telHref}
               className="btn-neon mt-4 flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm"
             >
               <Phone size={16} /> Call {KICKZONE.phone.display}
+            </a>
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 flex items-center justify-center gap-2 rounded-full border border-[#39FF14]/40 bg-[#39FF14]/10 px-6 py-3.5 text-sm font-bold text-[#39FF14] shadow-[0_0_20px_rgba(57,255,20,0.12)] transition-colors hover:bg-[#39FF14]/15"
+            >
+              <WhatsAppIcon className="h-4 w-4" /> Message on WhatsApp
             </a>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <a
@@ -64,7 +76,7 @@ export default function ContactPage() {
             href="/book"
             className="flex items-center justify-center gap-2 rounded-2xl border border-[#39FF14]/40 bg-[#39FF14]/10 px-6 py-4 text-sm font-bold text-[#39FF14] hover:bg-[#39FF14]/15"
           >
-            Try the demo booking flow <ArrowRight size={16} />
+            Book your slot <ArrowRight size={16} />
           </Link>
         </div>
         <div className="overflow-hidden rounded-2xl border border-[#2B3237]">

@@ -9,7 +9,7 @@
   --color-primary-text: #ffffff;
   --color-secondary-text: #a5adb4;
   --color-border: #2b3237;
-  --font-sport: "Archivo", "Inter", system-ui, sans-serif;
+  --font-sport: var(--font-archivo-black), var(--font-archivo), var(--font-inter), system-ui, sans-serif;
 }
 
 html {
@@ -19,12 +19,12 @@ html {
 body {
   background-color: #080a0b;
   color: #ffffff;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 .font-sport {
-  font-family: "Archivo Black", "Archivo", "Inter", system-ui, sans-serif;
+  font-family: var(--font-archivo-black), var(--font-archivo), var(--font-inter), system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
@@ -133,6 +133,26 @@ select:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-nav-blink {
+    animation: none;
+  }
+}
+
+/* Soft pulse on the floating WhatsApp button */
+@keyframes whatsapp-blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.animate-whatsapp-blink {
+  animation: whatsapp-blink 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-whatsapp-blink {
     animation: none;
   }
 }

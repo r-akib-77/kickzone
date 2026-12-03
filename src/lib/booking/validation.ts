@@ -3,10 +3,8 @@ import type { CustomerDetails } from "@/types/booking";
 export interface ValidationErrors {
   fullName?: string;
   phone?: string;
-  email?: string;
-  teamName?: string;
-  playerCount?: string;
-  notes?: string;
+  bkashTrxId?: string;
+  paymentScreenshotName?: string;
 }
 
 function normalizePhone(phone: string): string {
@@ -28,25 +26,15 @@ export function validateCustomer(d: CustomerDetails): ValidationErrors {
     errors.phone = "Enter a valid Bangladeshi mobile number (e.g. 01XXXXXXXXX).";
   }
 
-  const email = d.email.trim();
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    errors.email = "Enter a valid email address or leave it blank.";
+  const trx = d.bkashTrxId.trim();
+  if (!trx) {
+    errors.bkashTrxId = "bKash TrxID is required.";
+  } else if (!/^[A-Za-z0-9]{6,20}$/.test(trx)) {
+    errors.bkashTrxId = "Enter a valid bKash TrxID (6–20 letters or numbers).";
   }
 
-  if (d.teamName.trim().length > 60) {
-    errors.teamName = "Team name is too long (max 60 characters).";
-  }
-
-  const pc = d.playerCount.trim();
-  if (pc) {
-    const n = Number(pc);
-    if (!Number.isInteger(n) || n < 1 || n > 30) {
-      errors.playerCount = "Players must be a whole number between 1 and 30.";
-    }
-  }
-
-  if (d.notes.trim().length > 500) {
-    errors.notes = "Notes are too long (max 500 characters).";
+  if (!d.paymentScreenshotName.trim()) {
+    errors.paymentScreenshotName = "Upload your bKash payment screenshot.";
   }
 
   return errors;

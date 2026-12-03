@@ -18,9 +18,14 @@ import {
 import { KICKZONE } from "@/config/kickzone";
 import { formatBDT } from "@/lib/booking/pricing";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 const fadeUp = {
-  initial: { opacity: 0, y: 24 },
+  // Keep content visible in the static export before hydration. The
+  // whileInView target matches the resting state, so nothing is hidden
+  // when JavaScript is unavailable.
+  initial: false,
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-60px" },
   transition: { duration: 0.5 },
@@ -55,7 +60,16 @@ export function QuickBookingWidget() {
           </Link>
         </div>
         <p className="mt-2 text-center text-xs text-[#A5ADB4]">
-          Demo availability only — not connected to the live turf schedule.
+          Choose your preferred time and send the request on{" "}
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#39FF14] hover:underline"
+          >
+            WhatsApp
+          </a>{" "}
+          — we&apos;ll confirm availability.
         </p>
       </div>
     </div>
@@ -81,7 +95,7 @@ export function AboutSection() {
             {[
               { icon: Timer, label: "90-min sessions" },
               { icon: Zap, label: "Outdoor turf" },
-              { icon: ShieldCheck, label: "Demo booking" },
+              { icon: ShieldCheck, label: "Easy booking" },
             ].map((f) => (
               <div
                 key={f.label}
@@ -130,7 +144,7 @@ export function FacilityHighlights() {
         <SectionHeading
           kicker="Why Kick-Zone"
           title={<>BUILT FOR THE BEAUTIFUL GAME.</>}
-          sub="Illustrative demo facilities — actual amenities may differ. Call 01973-613818 to confirm."
+          sub="From the turf and floodlights to changing rooms, everything is set up for match day."
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {items.map((f, i) => (
@@ -162,7 +176,7 @@ export function HowItWorks() {
     { n: "01", t: "Pick a date", d: "Open the booking calendar and choose your match day. Past dates are disabled." },
     { n: "02", t: "Choose a 90-min slot", d: "Every slot is fixed at 1 hour 30 minutes with auto-calculated end times." },
     { n: "03", t: "Add your details", d: "Name + phone required. Team, players and notes are optional. All validated in-browser." },
-    { n: "04", t: "Review & confirm (demo)", d: "Review your session, confirm, and get a demo reference. No real slot is reserved." },
+    { n: "04", t: "Review & send", d: "Review your session and send the request to Kick-Zone on WhatsApp. We'll confirm availability there." },
   ];
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
@@ -215,7 +229,7 @@ export function PricingTeaser() {
       <SectionHeading
         kicker="Pricing"
         title={<>DAY & NIGHT SESSIONS.</>}
-        sub="Fixed 90-minute football turf sessions. Day rate before 5 PM, night rate from 5 PM. Illustrative demo prices."
+        sub="Fixed 90-minute football turf sessions. Day rate before 5 PM, night rate from 5 PM."
       />
       <div className="mx-auto mt-8 max-w-md">
         <div className="rounded-2xl border border-[#39FF14]/40 bg-[#111416] p-6 text-center shadow-[0_0_40px_rgba(57,255,20,0.12)]">
@@ -263,6 +277,17 @@ export function LocationContact() {
               <a href={KICKZONE.phone.telHref} className="flex items-center gap-3 rounded-xl border border-[#2B3237] bg-[#171B1E] px-4 py-3 hover:border-[#39FF14]">
                 <Phone size={18} className="text-[#39FF14]" />
                 <span className="font-bold">{KICKZONE.phone.display} — tap to call</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-[#2B3237] bg-[#171B1E] px-4 py-3 hover:border-[#39FF14]"
+              >
+                <WhatsAppIcon className="h-[18px] w-[18px] text-[#39FF14]" />
+                <span className="font-bold">WhatsApp — tap to chat</span>
               </a>
             </li>
           </ul>
@@ -315,7 +340,17 @@ export function FinalCTA() {
             Call {KICKZONE.phone.display}
           </a>
         </div>
-        <p className="mt-3 text-xs text-[#A5ADB4]">Demo site — online booking is illustrative only.</p>
+        <p className="mt-3 text-xs text-[#A5ADB4]">
+          Prefer WhatsApp?{" "}
+          <a
+            href={getWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-bold text-[#39FF14] hover:underline"
+          >
+            <WhatsAppIcon className="h-3.5 w-3.5" /> Message us for a quick response.
+          </a>
+        </p>
       </div>
     </section>
   );

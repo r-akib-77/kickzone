@@ -28,13 +28,15 @@ export function addMinutes(t24: string, mins: number): string {
 
 /** YYYY-MM-DD in Asia/Dhaka */
 export function getDhakaTodayISO(now = new Date()): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
+  const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: KICKZONE.timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(now);
-  return parts; // en-CA yields YYYY-MM-DD
+  }).formatToParts(now);
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  return `${value("year")}-${value("month")}-${value("day")}`;
 }
 
 export function toISODate(y: number, m0: number, d: number): string {
@@ -44,6 +46,12 @@ export function toISODate(y: number, m0: number, d: number): string {
 export function parseISODate(iso: string): { y: number; m0: number; d: number } {
   const [y, m, d] = iso.split("-").map(Number);
   return { y, m0: m - 1, d };
+}
+
+function addDaysISO(iso: string, days: number): string {
+  const { y, m0, d } = parseISODate(iso);
+  const base = new Date(Date.UTC(y, m0, d + days));
+  return toISODate(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate());
 }
 
 export function weekdayLong(iso: string): string {
@@ -58,26 +66,6 @@ export function dateDisplayLong(iso: string): string {
     month: "long",
     year: "numeric",
   });
-}
-
-/**
- * Deterministic illustrative unavailability per date so availability
- * visibly recalculates when the date changes (demo only, not live).
- * Keeps most of the day open: exactly two demo-booked slots per date.
- */
-function illustrativeUnavailableForDate(
-  iso: string,
-  starts: string[]
-): Set<string> {
-  const { y, m0, d } = parseISODate(iso);
-  const seed = y * 372 + m0 * 31 + d * 7;
-  const out = new Set<string>();
-  const n = starts.length;
-  if (n > 0) {
-    out.add(starts[((seed % n) + n) % n]);
-    if (n > 1) out.add(starts[(((seed * 3 + 5) % n) + n) % n]);
-  }
-  return out;
 }
 
 export interface TimetableSlot {
@@ -115,48 +103,33 @@ export function getDailyTimetable(): TimetableSlot[] {
   });
 }
 
-/** Build a Date (local) for a given ISO date + "HH:MM" start, optionally next day. */
+/**
+ * Build a Date for a given ISO date + "HH:MM" start in Asia/Dhaka.
+ * Bangladesh has a fixed UTC+06:00 offset and does not observe DST.
+ */
 function slotDateTime(iso: string, t24: string, nextDay = false): Date {
-  const { y, m0, d } = parseISODate(iso);
-  const base = new Date(y, m0, d);
-  if (nextDay) base.setDate(base.getDate() + 1);
-  const [h, m] = t24.split(":").map(Number);
-  return new Date(base.getFullYear(), base.getMonth(), base.getDate(), h, m, 0, 0);
+  const isoForSlot = nextDay ? addDaysISO(iso, 1) : iso;
+  return new Date(`${isoForSlot}T${t24}:00+06:00`);
 }
 
 export function generateSlotsForDate(
   isoDate: string,
   now = new Date()
 ): BookingSlot[] {
-  const duration = KICKZONE.bookingDurationMinutes; // fixed 90
   const timetable = getDailyTimetable();
-  const starts = timetable.map((t) => t.start);
-
-  const unavailable = illustrativeUnavailableForDate(
-    isoDate,
-    starts
-  );
-  // Also force configured examples when they coincide with a timetable start
-  for (const s of KICKZONE.illustrativeUnavailableStarts) {
-    if (starts.includes(s)) {
-      // Only mark on alternating days so it still varies
-      const { d } = parseISODate(isoDate);
-      if ((d + timeStringToMinutes(s)) % 2 === 0) unavailable.add(s);
-    }
-  }
-
   const todayISO = getDhakaTodayISO(now);
 
   return timetable.map((t) => {
-    // Sanity: every configured slot must be exactly 90 minutes
     const startDt = slotDateTime(isoDate, t.start, t.startNextDay);
-    const endDt = new Date(startDt.getTime() + duration * 60000);
     let status: BookingSlot["status"] = "available";
-    if (unavailable.has(t.start)) status = "unavailable";
-    // Disable slots whose end time has already passed (covers today + past dates)
-    if (endDt.getTime() <= now.getTime()) status = "past";
-    // Past dates handled by calendar disabling; but guard anyway
-    if (isoDate < todayISO) status = "past";
+
+    if (isoDate < todayISO) {
+      status = "past";
+    } else if (startDt.getTime() <= now.getTime()) {
+      // A started slot cannot be requested for a new booking.
+      status = "past";
+    }
+
     return {
       number: t.number,
       start: t.start,

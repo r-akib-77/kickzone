@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Clock, Phone, TriangleAlert, Sun, MoonStar } from "lucide-react";
+import { Check, Clock, Phone, Info, Sun, MoonStar } from "lucide-react";
 import { KICKZONE } from "@/config/kickzone";
 import { formatBDT } from "@/lib/booking/pricing";
-import { getDailyTimetable } from "@/lib/booking/availability";
+import { getDailyTimetable, to12hDisplay } from "@/lib/booking/availability";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 export const metadata: Metadata = {
   title: "Pricing & Slots | Kick-Zone Mirpur 12",
@@ -33,7 +35,7 @@ export default function PricingPage() {
             {formatBDT(KICKZONE.daySessionPriceBDT)}
           </p>
           <p className="mt-1 flex items-center justify-center gap-2 text-sm text-[#A5ADB4]">
-            <Clock size={15} /> 6:00 AM – 5:00 PM
+            <Clock size={15} /> {to12hDisplay(KICKZONE.openingTime)} – {to12hDisplay(KICKZONE.nightStartsAt)}
           </p>
         </div>
         <div className="rounded-3xl border border-[#39FF14]/40 bg-[#111416] p-8 text-center shadow-[0_0_50px_rgba(57,255,20,0.12)]">
@@ -44,7 +46,7 @@ export default function PricingPage() {
             {formatBDT(KICKZONE.nightSessionPriceBDT)}
           </p>
           <p className="mt-1 flex items-center justify-center gap-2 text-sm text-[#A5ADB4]">
-            <Clock size={15} /> 5:00 PM – 3:30 AM
+            <Clock size={15} /> {to12hDisplay(KICKZONE.nightStartsAt)} – {to12hDisplay(KICKZONE.closingTime)}
           </p>
         </div>
       </div>
@@ -99,7 +101,7 @@ export default function PricingPage() {
             "Full outdoor turf access for your squad",
             "Fixed 90-minute slot with auto end-time",
             "Open daily 6:00 AM – 3:30 AM (14 fixed slots)",
-            "Demo booking — call to confirm real availability",
+            "Send booking requests directly on WhatsApp",
           ].map((t) => (
             <li key={t} className="flex items-start gap-2">
               <Check size={16} className="mt-0.5 shrink-0 text-[#39FF14]" />
@@ -116,12 +118,20 @@ export default function PricingPage() {
         >
           <Phone size={15} /> {KICKZONE.phone.display}
         </a>
+        <a
+          href={getWhatsAppUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 flex items-center justify-center gap-2 rounded-full border border-[#39FF14]/40 bg-[#39FF14]/10 px-6 py-3 text-sm font-bold text-[#39FF14] transition-colors hover:bg-[#39FF14]/15"
+        >
+          <WhatsAppIcon className="h-4 w-4" /> WhatsApp Kick-Zone
+        </a>
       </div>
 
-      <div className="mt-6 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
-        <TriangleAlert size={18} className="mt-0.5 shrink-0 text-amber-300" />
-        <p className="text-xs leading-relaxed text-amber-200">
-          Official slot-chart prices: {formatBDT(KICKZONE.daySessionPriceBDT)} (day) and {formatBDT(KICKZONE.nightSessionPriceBDT)} (night) per 90-minute session. {KICKZONE.hoursNote}
+      <div className="mt-6 flex items-start gap-2 rounded-xl border border-[#2B3237] bg-[#111416] p-4">
+        <Info size={18} className="mt-0.5 shrink-0 text-[#39FF14]" />
+        <p className="text-xs leading-relaxed text-[#A5ADB4]">
+          Slot-chart prices: {formatBDT(KICKZONE.daySessionPriceBDT)} (day) and {formatBDT(KICKZONE.nightSessionPriceBDT)} (night) per 90-minute session. {KICKZONE.hoursNote} Availability is confirmed by the venue.
         </p>
       </div>
     </div>

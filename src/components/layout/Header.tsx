@@ -18,6 +18,8 @@ const LINKS = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // Normalize the trailing slash added by `trailingSlash: true` in next.config.
+  const currentPath = pathname.replace(/\/+$/, "") || "/";
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#2B3237] bg-[#080A0B]/95 backdrop-blur">
@@ -36,11 +38,12 @@ export default function Header() {
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
           {LINKS.map((l) => {
-            const active = pathname === l.href;
+            const active = currentPath === l.href;
             return (
               <Link
                 key={l.href}
                 href={l.href}
+                aria-current={active ? "page" : undefined}
                 className={`text-sm font-semibold transition-colors hover:text-[#39FF14] ${
                   active ? "text-[#39FF14]" : "text-[#A5ADB4]"
                 }${l.href === "/book" ? " animate-nav-blink" : ""}`}
@@ -89,12 +92,13 @@ export default function Header() {
         >
           <div className="flex flex-col gap-1.5 border-t border-[#2B3237] px-4 py-5">
             {LINKS.map((l) => {
-              const active = pathname === l.href;
+              const active = currentPath === l.href;
               return (
                 <Link
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
                   tabIndex={open ? 0 : -1}
                   className={`rounded-xl px-4 py-3.5 text-base font-semibold ${
                     active
