@@ -7,8 +7,8 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 export default function Footer() {
   return (
     <footer className="border-t border-[#2B3237] bg-[#111416]">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
-        <div>
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
+        <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -71,10 +71,6 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-white">Match duration</h3>
         </div>
       </div>
       <div className="border-t border-[#2B3237] py-5 text-center text-xs text-[#A5ADB4]">
