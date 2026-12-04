@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Phone, Facebook, Instagram, MapPin } from "lucide-react";
 import { KICKZONE } from "@/config/kickzone";
-import { formatBDT } from "@/lib/booking/pricing";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
@@ -76,17 +75,6 @@ export default function Footer() {
 
         <div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-white">Match duration</h3>
-          <div className="mt-3 rounded-xl border border-[#2B3237] bg-[#171B1E] p-4">
-            <p className="font-sport text-2xl font-black text-[#39FF14]">90 MIN</p>
-            <p className="text-sm text-[#A5ADB4]">Match Duration: 1 Hour 30 Minutes</p>
-            <p className="mt-1 text-sm font-bold text-white">
-              Day {formatBDT(KICKZONE.daySessionPriceBDT)} · Night {formatBDT(KICKZONE.nightSessionPriceBDT)}{" "}
-              <span className="font-normal text-[#A5ADB4]">/ session</span>
-            </p>
-            <Link href="/book" className="btn-neon mt-3 block rounded-full px-4 py-2.5 text-center text-sm">
-              Book Your Slot
-            </Link>
-          </div>
         </div>
       </div>
       <div className="border-t border-[#2B3237] py-5 text-center text-xs text-[#A5ADB4]">
