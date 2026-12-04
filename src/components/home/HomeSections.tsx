@@ -85,11 +85,19 @@ export function AboutSection() {
           <h2 className="font-sport mt-2 text-3xl font-black sm:text-4xl">
             MIRPUR 12&apos;S HOME FOR SERIOUS FOOTBALL.
           </h2>
-          <p className="mt-4 leading-relaxed text-[#A5ADB4]">
-            Kick-Zone is an outdoor football turf in Mirpur 12, Dhaka — built for
-            5v5 and 7v7 battles under lights. Every session is a fixed{" "}
-            <span className="font-bold text-white">90-minute (1 hour 30 minutes)</span>{" "}
-            match slot. Pick your date, grab your preferred time, and bring your squad.
+          <p className="mt-4 max-w-prose space-y-2 text-pretty leading-relaxed text-[#A5ADB4]">
+            <span className="block">
+              Kick-Zone is an outdoor football turf in Mirpur 12, Dhaka — built for
+              5v5 and 7v7 battles under lights.
+            </span>
+            <span className="block">
+              Every session is a fixed{" "}
+              <span className="font-bold text-white">90-minute (1 hour 30 minutes)</span>{" "}
+              match slot.
+            </span>
+            <span className="block">
+              Pick your date, grab your preferred time, and bring your squad.
+            </span>
           </p>
           <div className="mt-5 grid grid-cols-3 gap-3">
             {[
