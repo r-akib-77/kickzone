@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Menu, X, Phone, Search } from "lucide-react";
 import { KICKZONE } from "@/config/kickzone";
 
 const LINKS = [
@@ -15,11 +15,44 @@ const LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+// Find is rendered separately on mobile so it stays beside the hamburger
+// instead of being tucked inside the mobile dropdown.
+const FIND_LINK = { href: "/find-booking", label: "Find" };
+const DESKTOP_LINKS = [
+  ...LINKS.slice(0, 2),
+  FIND_LINK,
+  ...LINKS.slice(2),
+];
+
 export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   // Normalize the trailing slash added by `trailingSlash: true` in next.config.
   const currentPath = pathname.replace(/\/+$/, "") || "/";
+
+  useEffect(() => {
+    setOpen(false);
+  }, [currentPath]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#2B3237] bg-[#080A0B]/95 backdrop-blur">
@@ -36,8 +69,8 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
-          {LINKS.map((l) => {
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          {DESKTOP_LINKS.map((l) => {
             const active = currentPath === l.href;
             return (
               <Link
@@ -54,7 +87,7 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={KICKZONE.phone.telHref}
             className="flex items-center gap-1.5 text-sm font-semibold text-[#A5ADB4] hover:text-white"
@@ -70,23 +103,45 @@ export default function Header() {
           </Link>
         </div>
 
-        <button
-          className="rounded-lg p-2 text-white hover:bg-[#171B1E] md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link
+            href={FIND_LINK.href}
+            onClick={() => setOpen(false)}
+            aria-current={currentPath === FIND_LINK.href ? "page" : undefined}
+            aria-label="Find my booking"
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-bold transition-colors ${
+              currentPath === FIND_LINK.href
+                ? "border-[#39FF14]/50 bg-[#39FF14]/10 text-[#39FF14]"
+                : "border-[#2B3237] text-[#A5ADB4] hover:border-[#39FF14]/40 hover:text-white"
+            }`}
+          >
+            <Search size={16} strokeWidth={2.5} aria-hidden="true" />
+            <span className="hidden min-[360px]:inline">Find</span>
+          </Link>
+          <button
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-white hover:bg-[#171B1E]"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       <div
-        className={`grid transition-all duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
+        className={`grid transition-all duration-300 ease-in-out motion-reduce:transition-none lg:hidden ${
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <nav
-          className={`overflow-hidden bg-[#111416] ${open ? "visible" : "invisible"}`}
+          id="mobile-menu"
+          className={`bg-[#111416] ${
+            open
+              ? "visible max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain"
+              : "invisible overflow-hidden"
+          }`}
           aria-label="Mobile"
           aria-hidden={!open}
         >

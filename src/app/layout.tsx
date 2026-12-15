@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, Archivo_Black, Inter } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import { KICKZONE } from "@/config/kickzone";
 
 const archivo = Archivo({
@@ -93,11 +90,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-screen bg-[#080A0B] text-white antialiased">
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+      <body
+        className="min-h-screen bg-[#080A0B] text-white antialiased"
+        suppressHydrationWarning
+      >
+        {children}
       </body>
     </html>
   );

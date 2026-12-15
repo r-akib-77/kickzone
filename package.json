@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "npx --yes serve@latest out",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test src/admin/utils/pricing.test.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",

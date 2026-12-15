@@ -67,14 +67,14 @@ function Stepper({ step }: { step: BookingStep }) {
     { n: 5, icon: Send, label: "Send" },
   ];
   return (
-    <ol className="flex items-center justify-center gap-1 sm:gap-2" aria-label="Booking progress">
+    <ol className="flex w-full items-center justify-center gap-1 sm:gap-2" aria-label="Booking progress">
       {steps.map((s) => {
         const active = step === s.n;
         const done = step > s.n;
         return (
-          <li key={s.n} className="flex items-center">
+          <li key={s.n} className="flex min-w-0 items-center">
             <div
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold sm:px-3.5 sm:py-2 ${
+              className={`flex items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-bold sm:px-3.5 sm:py-2 ${
                 active
                   ? "bg-[#39FF14] text-black"
                   : done
@@ -82,12 +82,20 @@ function Stepper({ step }: { step: BookingStep }) {
                     : "bg-[#171B1E] text-[#A5ADB4]"
               }`}
               aria-current={active ? "step" : undefined}
+              aria-label={`Step ${s.n}: ${s.label}${
+                active ? ", current step" : done ? ", completed" : ""
+              }`}
             >
-              <s.icon size={14} />
+              <s.icon size={14} aria-hidden="true" />
               <span className="hidden sm:inline">{s.label}</span>
-              <span className="sm:hidden">{s.n}</span>
+              <span className="sm:hidden" aria-hidden="true">{s.n}</span>
             </div>
-            {s.n < 5 && <span className="mx-1 h-px w-3 bg-[#2B3237] sm:w-6" />}
+            {s.n < 5 && (
+              <span
+                className="mx-0.5 h-px w-1 bg-[#2B3237] sm:mx-1 sm:w-6"
+                aria-hidden="true"
+              />
+            )}
           </li>
         );
       })}
@@ -135,12 +143,12 @@ function Calendar({
   return (
     <div className="rounded-2xl border border-[#2B3237] bg-[#111416] p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <button onClick={prev} aria-label="Previous month" className="rounded-lg p-2 hover:bg-[#171B1E]">
-          <ChevronLeft size={20} />
+        <button onClick={prev} aria-label="Previous month" className="-my-1 flex h-11 w-11 items-center justify-center rounded-lg hover:bg-[#171B1E]">
+          <ChevronLeft size={20} aria-hidden="true" />
         </button>
         <p className="font-bold" aria-live="polite">{monthLabel}</p>
-        <button onClick={next} aria-label="Next month" className="rounded-lg p-2 hover:bg-[#171B1E]">
-          <ChevronRight size={20} />
+        <button onClick={next} aria-label="Next month" className="-my-1 flex h-11 w-11 items-center justify-center rounded-lg hover:bg-[#171B1E]">
+          <ChevronRight size={20} aria-hidden="true" />
         </button>
       </div>
       <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs font-bold text-[#A5ADB4]">
@@ -528,14 +536,14 @@ export default function BookingFlow() {
                     Your request is ready. Send it on WhatsApp and Kick-Zone will confirm availability and payment details.
                   </p>
                   <dl className="mt-5 grid gap-2 rounded-xl bg-[#171B1E] p-4 text-left text-sm">
-                    <div className="flex justify-between"><dt className="text-[#A5ADB4]">Date</dt><dd className="font-bold">{dateDisplayLong(dateISO)} ({weekdayLong(dateISO)})</dd></div>
-                    <div className="flex justify-between"><dt className="text-[#A5ADB4]">Time</dt><dd className="font-bold">Slot {slot?.number} · {slot?.startDisplay}{slot?.startNextDay ? " (+1d)" : ""} – {slot?.endDisplay}{slot?.endNextDay ? " (+1d)" : ""}</dd></div>
-                    <div className="flex justify-between"><dt className="text-[#A5ADB4]">Duration</dt><dd className="font-bold">1 hour 30 minutes</dd></div>
-                    <div className="flex justify-between"><dt className="text-[#A5ADB4]">Price</dt><dd className="font-bold">{formatBDT(price)} ({rateLabel ?? "Day slot"})</dd></div>
-                    <div className="flex justify-between gap-3"><dt className="text-[#A5ADB4]">Name</dt><dd className="font-bold">{customer.fullName}</dd></div>
-                    <div className="flex justify-between gap-3"><dt className="text-[#A5ADB4]">Phone</dt><dd className="font-bold">{customer.phone}</dd></div>
-                    <div className="flex justify-between gap-3"><dt className="text-[#A5ADB4]">bKash TrxID</dt><dd className="break-all font-bold">{customer.bkashTrxId}</dd></div>
-                    <div className="flex justify-between gap-3"><dt className="text-[#A5ADB4]">Screenshot</dt><dd className="max-w-[55%] truncate font-bold">{customer.paymentScreenshotName}</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">Date</dt><dd className="font-bold">{dateDisplayLong(dateISO)} ({weekdayLong(dateISO)})</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">Time</dt><dd className="font-bold">Slot {slot?.number} · {slot?.startDisplay}{slot?.startNextDay ? " (+1d)" : ""} – {slot?.endDisplay}{slot?.endNextDay ? " (+1d)" : ""}</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">Duration</dt><dd className="font-bold">1 hour 30 minutes</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">Price</dt><dd className="font-bold">{formatBDT(price)} ({rateLabel ?? "Day slot"})</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">Name</dt><dd className="break-words font-bold">{customer.fullName}</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">Phone</dt><dd className="font-bold">{customer.phone}</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">bKash TrxID</dt><dd className="break-all font-bold">{customer.bkashTrxId}</dd></div>
+                    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><dt className="text-[#A5ADB4]">Screenshot</dt><dd className="max-w-full truncate font-bold sm:max-w-[55%]">{customer.paymentScreenshotName}</dd></div>
                   </dl>
                   <div className="mt-5 flex flex-col gap-2">
                     <a
@@ -549,7 +557,7 @@ export default function BookingFlow() {
                     <button onClick={resetAll} className="flex items-center justify-center gap-2 rounded-full border border-[#2B3237] px-6 py-3 text-sm font-bold hover:border-white">
                       <RotateCcw size={16} /> Start another request
                     </button>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row">
                       <Link href="/" className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#2B3237] px-4 py-3 text-sm font-bold hover:border-white">
                         <Home size={16} /> Home
                       </Link>

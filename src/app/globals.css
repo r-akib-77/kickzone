@@ -164,3 +164,47 @@ select:focus-visible {
   border-color: rgba(57, 255, 20, 0.5);
   transform: translateY(-2px);
 }
+
+/* Print only the found booking card, not the site chrome or actions.
+   Scoped with :has() so printing any other page is unaffected. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body:has(#booking-print-area) {
+    background: #ffffff !important;
+  }
+
+  body:has(#booking-print-area) * {
+    visibility: hidden;
+  }
+
+  body:has(#booking-print-area) #booking-print-area,
+  body:has(#booking-print-area) #booking-print-area * {
+    visibility: visible;
+  }
+
+  body:has(#booking-print-area) #booking-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    color: #111111 !important;
+  }
+
+  body:has(#booking-print-area) #booking-print-area * {
+    background: transparent !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+    color: #111111 !important;
+  }
+
+  body:has(#booking-print-area) #booking-print-area .status-badge {
+    border: 1px solid #111111 !important;
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="720" viewBox="0 0 480 720">
+  <rect width="480" height="720" fill="#f4efe7"/>
+  <rect x="40" y="34" width="400" height="652" rx="22" fill="#ffffff" stroke="#e5ddd0"/>
+  <rect x="40" y="34" width="400" height="112" rx="22" fill="#e2136e"/>
+  <rect x="40" y="112" width="400" height="34" fill="#e2136e"/>
+  <text x="72" y="88" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">bKash</text>
+  <text x="72" y="116" font-family="Arial, sans-serif" font-size="14" fill="#ffe4f0">Payment Receipt</text>
+  <circle cx="364" cy="90" r="34" fill="#ffffff" opacity="0.18"/>
+  <path d="M347 91l12 12 23-26" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#6b6258">Amount sent</text>
+  <text x="240" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="46" font-weight="700" fill="#2b2620">৳1,500</text>
+  <text x="240" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#2f6b4f">Payment successful</text>
+  <line x1="76" y1="320" x2="404" y2="320" stroke="#eee7db" stroke-width="2"/>
+  <text x="76" y="360" font-family="Arial, sans-serif" font-size="13" fill="#8c8275">Transaction ID</text>
+  <text x="404" y="360" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#2b2620">BKH8A21XYZ</text>
+  <text x="76" y="405" font-family="Arial, sans-serif" font-size="13" fill="#8c8275">Date &amp; time</text>
+  <text x="404" y="405" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#2b2620">05 Dec 2026, 4:12 PM</text>
+  <text x="76" y="450" font-family="Arial, sans-serif" font-size="13" fill="#8c8275">Sender</text>
+  <text x="404" y="450" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#2b2620">01712-345678</text>
+  <text x="76" y="495" font-family="Arial, sans-serif" font-size="13" fill="#8c8275">Receiver</text>
+  <text x="404" y="495" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#2b2620">01712-345678</text>
+  <text x="76" y="540" font-family="Arial, sans-serif" font-size="13" fill="#8c8275">Reference</text>
+  <text x="404" y="540" text-anchor="end" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#2b2620">KZ-1042</text>
+  <rect x="76" y="588" width="328" height="56" rx="10" fill="#f7f3ed"/>
+  <text x="240" y="612" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6b6258">KickZone slot booking</text>
+  <text x="240" y="630" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#9a9186">Mock payment screenshot · demo data</text>
+</svg>
