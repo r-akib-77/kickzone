@@ -97,7 +97,7 @@ export function PendingPaymentCard({
 
   return (
     <article className="admin-card overflow-hidden xl:flex xl:items-center">
-      <div className="p-4 sm:p-5 xl:flex xl:min-w-0 xl:flex-1 xl:items-center xl:gap-4 xl:p-4">
+      <div className="p-5 sm:p-6 xl:flex xl:min-w-0 xl:flex-1 xl:items-center xl:gap-5 xl:p-5">
         <div className="flex items-start justify-between gap-3 xl:w-[244px] xl:shrink-0">
           <div className="flex min-w-0 items-start gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--admin-accent-soft)] text-sm font-bold text-[var(--admin-accent)]">
@@ -231,7 +231,7 @@ export function PendingPaymentCard({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 border-t border-[var(--admin-border)] p-4 sm:grid-cols-3 xl:w-[196px] xl:shrink-0 xl:grid-cols-2 xl:content-center xl:border-l xl:border-t-0">
+      <div className="grid grid-cols-2 gap-3 border-t border-[var(--admin-border)] p-5 sm:grid-cols-3 xl:w-[210px] xl:shrink-0 xl:grid-cols-2 xl:content-center xl:border-l xl:border-t-0">
         <button
           type="button"
           className="admin-btn admin-btn-primary"

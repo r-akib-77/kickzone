@@ -265,7 +265,7 @@ export default function RegularBookingsPage() {
                 const hasDue = due > 0;
 
                 return (
-                  <article key={booking.id} className="admin-card p-4 sm:p-5">
+                  <article key={booking.id} className="admin-card p-5 sm:p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 items-start gap-3">
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--admin-regular-bg)] text-sm font-bold text-[var(--admin-regular-text)]">

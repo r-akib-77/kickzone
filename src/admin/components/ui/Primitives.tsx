@@ -46,19 +46,19 @@ export function PageHeader({
     <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--admin-accent)]">
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-[var(--admin-accent)]">
             {eyebrow}
           </p>
         ) : null}
         <h1 className="admin-page-heading">{title}</h1>
         {description ? (
-          <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--admin-muted)] sm:text-base">
+          <p className="mt-2.5 text-[0.95rem] leading-relaxed text-[var(--admin-muted)] sm:text-base">
             {description}
           </p>
         ) : null}
       </div>
       {action ? (
-        <div className="flex shrink-0 flex-col gap-2 [&>*]:w-full sm:[&>*]:w-auto">
+        <div className="flex shrink-0 flex-col gap-2.5 [&>*]:w-full sm:[&>*]:w-auto">
           {action}
         </div>
       ) : null}
@@ -83,18 +83,18 @@ export function EmptyState({
     <div className={cn("admin-empty", className)}>
       {Icon ? (
         <div className="admin-empty-icon">
-          <Icon size={28} aria-hidden="true" />
+          <Icon size={30} aria-hidden="true" />
         </div>
       ) : null}
-      <h2 className="mt-4 text-lg font-semibold text-[var(--admin-text)]">
+      <h2 className="mt-5 text-lg font-bold tracking-tight text-[var(--admin-text)]">
         {title}
       </h2>
       {description ? (
-        <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[var(--admin-muted)]">
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--admin-muted)]">
           {description}
         </p>
       ) : null}
-      {action ? <div className="mt-5">{action}</div> : null}
+      {action ? <div className="mt-6">{action}</div> : null}
     </div>
   );
 }
@@ -155,14 +155,12 @@ export function StatCard({
 }) {
   return (
     <div className={cn("admin-stat-card", className)}>
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex items-start justify-between gap-3">
         <p className="admin-stat-label">{label}</p>
         {Icon ? (
-          <Icon
-            size={18}
-            className="shrink-0 text-[var(--admin-accent)]"
-            aria-hidden="true"
-          />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--admin-accent-soft)] text-[var(--admin-accent)]">
+            <Icon size={18} aria-hidden="true" />
+          </span>
         ) : null}
       </div>
       <p className="admin-stat-value">{value}</p>
@@ -190,15 +188,17 @@ export function BarChart({
 }) {
   const max = Math.max(1, ...data.map((item) => item.value));
   return (
-    <section className="admin-card p-4 sm:p-5">
+    <section className="admin-card p-5 sm:p-6">
       <h2 className="admin-section-title">{title}</h2>
       {description ? (
-        <p className="mt-1 text-sm text-[var(--admin-muted)]">{description}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--admin-muted)]">
+          {description}
+        </p>
       ) : null}
       {data.length === 0 ? (
-        <p className="mt-5 text-sm text-[var(--admin-muted)]">{emptyMessage}</p>
+        <p className="mt-6 text-sm text-[var(--admin-muted)]">{emptyMessage}</p>
       ) : (
-        <div className="mt-5 space-y-3.5">
+        <div className="mt-6 space-y-4">
           {data.map((item) => (
             <div key={item.label}>
               <div className="mb-1.5 flex items-center justify-between gap-3 text-xs">
@@ -278,11 +278,11 @@ export function Pagination({
     );
   }
   return (
-    <div className="flex flex-col gap-3 border-t border-[var(--admin-border)] pt-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-xs text-[var(--admin-muted)]">
+    <div className="flex flex-col gap-3 border-t border-[var(--admin-border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-xs font-medium text-[var(--admin-muted)]">
         Page {page} of {totalPages} · {totalItems} bookings
       </p>
-      <div className="flex gap-2">
+      <div className="flex gap-2.5">
         <button
           type="button"
           className="admin-btn admin-btn-secondary admin-btn-sm"
@@ -316,12 +316,12 @@ export function FieldsetSection({
   action?: ReactNode;
 }) {
   return (
-    <section className="admin-card p-4 sm:p-5">
-      <div className="mb-4 flex items-start justify-between gap-3">
+    <section className="admin-card p-5 sm:p-6">
+      <div className="mb-5 flex items-start justify-between gap-3">
         <div>
           <h2 className="admin-section-title">{title}</h2>
           {description ? (
-            <p className="mt-1 text-sm text-[var(--admin-muted)]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--admin-muted)]">
               {description}
             </p>
           ) : null}

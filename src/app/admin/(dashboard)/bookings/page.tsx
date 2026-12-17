@@ -458,7 +458,7 @@ export default function AllBookingsPage() {
                     booking.status === "Pending" ||
                     booking.status === "Confirmed";
                   return (
-                    <article key={booking.id} className="admin-card p-4">
+                    <article key={booking.id} className="admin-card p-5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">

@@ -700,7 +700,7 @@ export default function PricingPage() {
       {tab === "Base Prices" ? (
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
           <form
-            className="admin-card p-4 sm:p-5"
+            className="admin-card p-5 sm:p-6"
             onSubmit={(event) => {
               event.preventDefault();
               void handleSaveBasePrices();
@@ -995,7 +995,7 @@ export default function PricingPage() {
                   .map((other) => other.name);
                 const rowBusy = campaignRowBusy === campaign.id;
                 return (
-                  <article key={campaign.id} className="admin-card p-4">
+                  <article key={campaign.id} className="admin-card p-5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
                         <h3 className="text-base font-semibold leading-snug text-[var(--admin-text)]">
@@ -1229,7 +1229,7 @@ export default function PricingPage() {
                           )}% night`
                       : "No discount";
                 return (
-                  <article key={override.id} className="admin-card p-4">
+                  <article key={override.id} className="admin-card p-5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">

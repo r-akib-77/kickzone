@@ -156,7 +156,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="admin-app">
-      <aside className="admin-sidebar admin-no-print fixed inset-y-0 left-0 z-50 hidden w-64 flex-col p-4 lg:flex">
+      <aside className="admin-sidebar admin-no-print fixed inset-y-0 left-0 z-50 hidden w-[272px] flex-col p-5 lg:flex">
         <Link
           href="/admin/pending"
           className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2"
@@ -164,16 +164,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         >
           <span className="admin-brand-mark">KZ</span>
           <span>
-            <span className="block text-lg font-bold leading-tight text-[var(--admin-text)]">
+            <span className="block text-[1.0625rem] font-bold leading-tight tracking-[-0.02em] text-[var(--admin-text)]">
               KickZone
             </span>
-            <span className="block text-xs text-[var(--admin-muted)]">
+            <span className="block text-xs font-medium text-[var(--admin-muted)]">
               Turf management
             </span>
           </span>
         </Link>
 
-        <nav className="mt-7 flex flex-1 flex-col gap-1" aria-label="Admin menu">
+        <nav className="mt-8 flex flex-1 flex-col gap-1.5" aria-label="Admin menu">
           {NAV_ITEMS.map((item) => navLink(item))}
         </nav>
 
@@ -195,9 +195,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <div className="flex min-h-screen flex-col lg:pl-64">
+      <div className="flex min-h-screen flex-col lg:pl-[272px]">
         <header className="admin-topbar admin-no-print sticky top-0 z-40">
-          <div className="flex h-16 items-center justify-between gap-2 px-3 sm:px-5 lg:px-8">
+          <div className="flex h-[72px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-1.5">
               <button
                 type="button"
@@ -216,10 +216,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 <span className="admin-brand-mark admin-mobile-only h-9 w-9 rounded-[10px] text-sm">
                   KZ
                 </span>
-                <span className="truncate text-lg font-bold tracking-tight text-[var(--admin-text)]">
+                <span className="truncate text-[1.0625rem] font-bold tracking-[-0.02em] text-[var(--admin-text)]">
                   KickZone
                 </span>
-                <span className="hidden text-xs font-medium text-[var(--admin-muted)] sm:inline">
+                <span className="hidden text-xs font-semibold text-[var(--admin-muted)] sm:inline">
                   Admin
                 </span>
               </Link>

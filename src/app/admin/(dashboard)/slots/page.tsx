@@ -519,7 +519,7 @@ export default function SlotManagementPage() {
         </div>
       ) : (
         <form
-          className="admin-card p-4 sm:p-5"
+          className="admin-card p-5 sm:p-6"
           onSubmit={handleSaveSetup}
           noValidate
         >

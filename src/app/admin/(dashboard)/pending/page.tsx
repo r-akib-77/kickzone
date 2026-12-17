@@ -157,15 +157,15 @@ export default function PendingPaymentsPage() {
         </div>
       ) : (
         <>
-          <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[10px] border border-[var(--admin-border)] bg-[var(--admin-card-muted)] px-3.5 py-3 text-sm text-[var(--admin-muted)]">
-            <span className="flex items-center gap-1.5 font-medium text-[var(--admin-text)]">
+          <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[14px] border border-[var(--admin-border)] bg-[var(--admin-card-muted)] px-4 py-3.5 text-sm text-[var(--admin-muted)]">
+            <span className="flex items-center gap-1.5 font-semibold text-[var(--admin-text)]">
               <Clock3 size={16} aria-hidden="true" />
               {pending.length} payment request{pending.length === 1 ? "" : "s"} waiting
             </span>
             <span className="hidden sm:inline">Approve the real ones. Reject the rest.</span>
           </div>
 
-          <div className="grid gap-4 xl:gap-3">
+          <div className="grid gap-5 xl:gap-4">
             {pending.map((booking) => (
               <PendingPaymentCard
                 key={booking.id}
