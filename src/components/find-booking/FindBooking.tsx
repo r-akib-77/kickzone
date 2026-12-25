@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState, type FormEvent, type ReactNode } from "react";
@@ -43,11 +43,10 @@ import {
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-type View = "search" | "otp" | "results" | "details";
+type View = "search" | "results" | "details";
 
 const TOKEN_PATTERN = /^KZ-\d{4}-[A-Z0-9]{6}$/;
 const PHONE_PATTERN = /^01[3-9]\d{8}$/;
-const DEMO_OTP = "123456";
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -107,6 +106,7 @@ function inputClasses(hasError: boolean) {
 
 export default function FindBooking() {
   const [view, setView] = useState<View>("search");
+  const [searchMode, setSearchMode] = useState<"token" | "phone">("token");
   const [token, setToken] = useState("");
   const [tokenError, setTokenError] = useState("");
   const [tokenLoading, setTokenLoading] = useState(false);
@@ -114,9 +114,6 @@ export default function FindBooking() {
   const [phoneError, setPhoneError] = useState("");
   const [phoneLoading, setPhoneLoading] = useState(false);
   const [activePhone, setActivePhone] = useState("");
-  const [otp, setOtp] = useState("");
-  const [otpError, setOtpError] = useState("");
-  const [otpLoading, setOtpLoading] = useState(false);
   const [results, setResults] = useState<MockBooking[]>([]);
   const [selectedBooking, setSelectedBooking] = useState<MockBooking | null>(null);
   const [copied, setCopied] = useState(false);
@@ -131,10 +128,9 @@ export default function FindBooking() {
   }
 
   function resetToSearch() {
+    setSearchMode("token");
     setTokenError("");
     setPhoneError("");
-    setOtp("");
-    setOtpError("");
     setResults([]);
     setSelectedBooking(null);
     setCopied(false);
@@ -193,39 +189,17 @@ export default function FindBooking() {
 
     setPhoneLoading(true);
     await wait(650);
+    const phoneResults = findBookingsByPhone(normalized);
     setPhoneLoading(false);
     setActivePhone(normalized);
-    setOtp("");
-    setOtpError("");
-    changeView("otp");
-  }
-
-  async function handleOtpSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setOtpError("");
-
-    if (!otp) {
-      setOtpError("Enter the 6-digit verification code.");
-      return;
-    }
-    if (otp.length !== 6) {
-      setOtpError("The verification code must be 6 digits.");
-      return;
-    }
-
-    setOtpLoading(true);
-    await wait(700);
-
-    if (otp !== DEMO_OTP) {
-      setOtpLoading(false);
-      setOtpError("That code is incorrect. Check the digits and try again.");
-      return;
-    }
-
-    const phoneResults = findBookingsByPhone(activePhone);
     setResults(phoneResults);
-    setOtp("");
-    setOtpLoading(false);
+    setSelectedBooking(null);
+    setCopied(false);
+    if (phoneResults.length === 1) {
+      setSelectedBooking(phoneResults[0]);
+      changeView("details");
+      return;
+    }
     changeView("results");
   }
 
@@ -304,7 +278,7 @@ export default function FindBooking() {
           <div className="mt-6 flex flex-wrap gap-2">
             {[
               { icon: Ticket, label: "Token lookup" },
-              { icon: ShieldCheck, label: "OTP protected" },
+              { icon: ShieldCheck, label: "Phone lookup" },
               { icon: Clock3, label: "Instant details" },
             ].map(({ icon: Icon, label }) => (
               <span
@@ -342,270 +316,202 @@ export default function FindBooking() {
                 </span>
               </div>
 
-              <div className="grid gap-5 lg:grid-cols-2">
+              <div className="mx-auto max-w-xl">
                 <article className="card-hover relative overflow-hidden rounded-3xl border border-[#2B3237] bg-[#111416] p-5 sm:p-7">
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#39FF14]/10 blur-2xl" />
-                  <div className="relative">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#39FF14]/25 bg-[#39FF14]/10 text-[#39FF14]">
-                        <Ticket size={22} aria-hidden="true" />
-                      </div>
-                      <span className="rounded-full border border-[#2B3237] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]">
-                        01 / Token
-                      </span>
-                    </div>
-                    <h2 className="font-sport mt-5 text-xl font-black sm:text-2xl">
-                      Find with Booking Token
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#A5ADB4]">
-                      Enter the unique token you received after booking your slot.
-                    </p>
+                  <div
+                    className={`pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full blur-2xl ${
+                      searchMode === "token" ? "bg-[#39FF14]/10" : "bg-[#159B12]/10"
+                    }`}
+                  />
+                  <AnimatePresence mode="wait" initial={false}>
+                    {searchMode === "token" ? (
+                      <motion.div
+                        key="token"
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -12 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="relative"
+                      >
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#39FF14]/25 bg-[#39FF14]/10 text-[#39FF14]">
+                            <Ticket size={22} aria-hidden="true" />
+                          </div>
+                          <span className="rounded-full border border-[#2B3237] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]">
+                            01 / Token
+                          </span>
+                        </div>
+                        <h2 className="font-sport mt-5 text-xl font-black sm:text-2xl">
+                          Find with Booking Token
+                        </h2>
+                        <p className="mt-2 text-sm leading-relaxed text-[#A5ADB4]">
+                          Enter the unique token you received after booking your slot.
+                        </p>
 
-                    <form className="mt-5" onSubmit={handleTokenSearch} noValidate>
-                      <label
-                        htmlFor="booking-token"
-                        className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]"
+                        <form className="mt-5" onSubmit={handleTokenSearch} noValidate>
+                          <label
+                            htmlFor="booking-token"
+                            className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]"
+                          >
+                            Booking Token
+                          </label>
+                          <div className="relative mt-2">
+                            <Search
+                              size={17}
+                              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#39FF14]"
+                              aria-hidden="true"
+                            />
+                            <input
+                              id="booking-token"
+                              type="text"
+                              value={token}
+                              onChange={(event) => {
+                                setToken(event.target.value.toUpperCase());
+                                if (tokenError) setTokenError("");
+                              }}
+                              placeholder="KZ-2026-AB1234"
+                              autoComplete="off"
+                              spellCheck={false}
+                              maxLength={20}
+                              aria-invalid={Boolean(tokenError)}
+                              aria-describedby="booking-token-help"
+                              className={`${inputClasses(Boolean(tokenError))} font-mono uppercase tracking-wider`}
+                            />
+                          </div>
+                          <p
+                            id="booking-token-help"
+                            className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-[#A5ADB4]"
+                          >
+                            <Info
+                              size={14}
+                              className="mt-0.5 shrink-0 text-[#39FF14]/80"
+                              aria-hidden="true"
+                            />
+                            You can find your booking token in your booking confirmation.
+                          </p>
+                          {tokenError ? <FieldError>{tokenError}</FieldError> : null}
+                          <button
+                            type="submit"
+                            disabled={tokenLoading}
+                            aria-busy={tokenLoading}
+                            className="btn-neon mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+                          >
+                            {tokenLoading ? (
+                              <Loader2 size={17} className="animate-spin" aria-hidden="true" />
+                            ) : (
+                              <Search size={17} aria-hidden="true" />
+                            )}
+                            {tokenLoading ? "Searching..." : "Find My Slot"}
+                          </button>
+                        </form>
+
+                        <button
+                          type="button"
+                          onClick={() => setSearchMode("phone")}
+                          className="mt-5 flex w-full items-center justify-center gap-1.5 border-t border-dashed border-[#2B3237] pt-4 text-xs font-semibold text-[#A5ADB4] transition-colors hover:text-[#39FF14]"
+                        >
+                          Lost your booking token? Find with phone number
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </button>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="phone"
+                        initial={{ opacity: 0, x: 12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 12 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="relative"
                       >
-                        Booking Token
-                      </label>
-                      <div className="relative mt-2">
-                        <Search
-                          size={17}
-                          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#39FF14]"
-                          aria-hidden="true"
-                        />
-                        <input
-                          id="booking-token"
-                          type="text"
-                          value={token}
-                          onChange={(event) => {
-                            setToken(event.target.value.toUpperCase());
-                            if (tokenError) setTokenError("");
-                          }}
-                          placeholder="KZ-2026-AB1234"
-                          autoComplete="off"
-                          spellCheck={false}
-                          maxLength={20}
-                          aria-invalid={Boolean(tokenError)}
-                          aria-describedby="booking-token-help"
-                          className={`${inputClasses(Boolean(tokenError))} font-mono uppercase tracking-wider`}
-                        />
-                      </div>
-                      <p
-                        id="booking-token-help"
-                        className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-[#A5ADB4]"
-                      >
-                        <Info
-                          size={14}
-                          className="mt-0.5 shrink-0 text-[#39FF14]/80"
-                          aria-hidden="true"
-                        />
-                        You can find your booking token in your booking confirmation.
-                      </p>
-                      {tokenError ? <FieldError>{tokenError}</FieldError> : null}
-                      <button
-                        type="submit"
-                        disabled={tokenLoading}
-                        aria-busy={tokenLoading}
-                        className="btn-neon mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-70"
-                      >
-                        {tokenLoading ? (
-                          <Loader2 size={17} className="animate-spin" aria-hidden="true" />
-                        ) : (
-                          <Search size={17} aria-hidden="true" />
-                        )}
-                        {tokenLoading ? "Searching..." : "Find My Slot"}
-                      </button>
-                    </form>
-                  </div>
+                        <div className="flex items-start justify-between gap-4">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2B3237] bg-[#171B1E] text-[#39FF14]">
+                            <Phone size={22} aria-hidden="true" />
+                          </div>
+                          <span className="rounded-full border border-[#2B3237] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]">
+                            02 / Phone
+                          </span>
+                        </div>
+                        <h2 className="font-sport mt-5 text-xl font-black sm:text-2xl">
+                          Lost Your Booking Token?
+                        </h2>
+                        <p className="mt-2 text-sm leading-relaxed text-[#A5ADB4]">
+                          No worries! Find your booking using your registered phone
+                          number.
+                        </p>
+
+                        <form className="mt-5" onSubmit={handlePhoneSearch} noValidate>
+                          <label
+                            htmlFor="registered-phone"
+                            className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]"
+                          >
+                            Phone Number
+                          </label>
+                          <div className="relative mt-2">
+                            <Phone
+                              size={17}
+                              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#39FF14]"
+                              aria-hidden="true"
+                            />
+                            <input
+                              id="registered-phone"
+                              type="tel"
+                              value={phone}
+                              onChange={(event) => {
+                                setPhone(event.target.value);
+                                if (phoneError) setPhoneError("");
+                              }}
+                              placeholder="Enter your registered phone number"
+                              autoComplete="tel"
+                              inputMode="tel"
+                              aria-invalid={Boolean(phoneError)}
+                              aria-describedby="phone-help"
+                              className={inputClasses(Boolean(phoneError))}
+                            />
+                          </div>
+                          <p
+                            id="phone-help"
+                            className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-[#A5ADB4]"
+                          >
+                            <Info
+                              size={14}
+                              className="mt-0.5 shrink-0 text-[#39FF14]/80"
+                              aria-hidden="true"
+                            />
+                            Use the phone number you provided during booking.
+                          </p>
+                          {phoneError ? <FieldError>{phoneError}</FieldError> : null}
+                          <button
+                            type="submit"
+                            disabled={phoneLoading}
+                            aria-busy={phoneLoading}
+                            className="btn-neon mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+                          >
+                            {phoneLoading ? (
+                              <Loader2 size={17} className="animate-spin" aria-hidden="true" />
+                            ) : (
+                              <ArrowRight size={17} aria-hidden="true" />
+                            )}
+                            {phoneLoading ? "Checking number..." : "Find Booking"}
+                          </button>
+                        </form>
+
+                        <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#5D6870]">
+                          <ShieldCheck size={12} className="text-[#39FF14]" aria-hidden="true" />
+                          Your booking details appear instantly
+                        </p>
+
+                        <button
+                          type="button"
+                          onClick={() => setSearchMode("token")}
+                          className="mt-4 flex w-full items-center justify-center gap-1.5 border-t border-dashed border-[#2B3237] pt-4 text-xs font-semibold text-[#A5ADB4] transition-colors hover:text-[#39FF14]"
+                        >
+                          <ArrowLeft size={14} aria-hidden="true" />
+                          Have your booking token? Find with token
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </article>
-
-                <article className="card-hover relative overflow-hidden rounded-3xl border border-[#2B3237] bg-[#111416] p-5 sm:p-7">
-                  <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#159B12]/10 blur-2xl" />
-                  <div className="relative">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#2B3237] bg-[#171B1E] text-[#39FF14]">
-                        <Phone size={22} aria-hidden="true" />
-                      </div>
-                      <span className="rounded-full border border-[#2B3237] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]">
-                        02 / Phone
-                      </span>
-                    </div>
-                    <h2 className="font-sport mt-5 text-xl font-black sm:text-2xl">
-                      Lost Your Booking Token?
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#A5ADB4]">
-                      No worries! Find your booking using your registered phone
-                      number.
-                    </p>
-
-                    <form className="mt-5" onSubmit={handlePhoneSearch} noValidate>
-                      <label
-                        htmlFor="registered-phone"
-                        className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]"
-                      >
-                        Phone Number
-                      </label>
-                      <div className="relative mt-2">
-                        <Phone
-                          size={17}
-                          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#39FF14]"
-                          aria-hidden="true"
-                        />
-                        <input
-                          id="registered-phone"
-                          type="tel"
-                          value={phone}
-                          onChange={(event) => {
-                            setPhone(event.target.value);
-                            if (phoneError) setPhoneError("");
-                          }}
-                          placeholder="Enter your registered phone number"
-                          autoComplete="tel"
-                          inputMode="tel"
-                          aria-invalid={Boolean(phoneError)}
-                          aria-describedby="phone-help"
-                          className={inputClasses(Boolean(phoneError))}
-                        />
-                      </div>
-                      <p
-                        id="phone-help"
-                        className="mt-2 flex items-start gap-2 text-xs leading-relaxed text-[#A5ADB4]"
-                      >
-                        <Info
-                          size={14}
-                          className="mt-0.5 shrink-0 text-[#39FF14]/80"
-                          aria-hidden="true"
-                        />
-                        Use the phone number you provided during booking.
-                      </p>
-                      {phoneError ? <FieldError>{phoneError}</FieldError> : null}
-                      <button
-                        type="submit"
-                        disabled={phoneLoading}
-                        aria-busy={phoneLoading}
-                        className="btn-neon mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-70"
-                      >
-                        {phoneLoading ? (
-                          <Loader2 size={17} className="animate-spin" aria-hidden="true" />
-                        ) : (
-                          <ArrowRight size={17} aria-hidden="true" />
-                        )}
-                        {phoneLoading ? "Checking number..." : "Find Booking"}
-                      </button>
-                    </form>
-
-                    <p className="mt-4 flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#5D6870]">
-                      <ShieldCheck size={12} className="text-[#39FF14]" aria-hidden="true" />
-                      OTP verification protects your details
-                    </p>
-                  </div>
-                </article>
-              </div>
-            </motion.div>
-          ) : null}
-
-          {view === "otp" ? (
-            <motion.div
-              key="otp"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="mx-auto max-w-xl"
-            >
-              <button
-                type="button"
-                onClick={resetToSearch}
-                className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-[#A5ADB4] transition-colors hover:text-[#39FF14]"
-              >
-                <ArrowLeft size={16} aria-hidden="true" />
-                Back to search
-              </button>
-
-              <div className="overflow-hidden rounded-3xl border border-[#39FF14]/25 bg-[#111416] shadow-[0_0_60px_rgba(57,255,20,0.06)]">
-                <div className="relative overflow-hidden border-b border-[#2B3237] bg-[#0B0E10] p-6 text-center sm:p-8">
-                  <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-[#39FF14]/10 blur-3xl" />
-                  <div className="relative">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#39FF14]/30 bg-[#39FF14]/10 text-[#39FF14]">
-                      <ShieldCheck size={27} aria-hidden="true" />
-                    </div>
-                    <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#39FF14]">
-                      Phone verification
-                    </p>
-                    <h2 className="font-sport mt-2 text-2xl font-black sm:text-3xl">
-                      VERIFY YOUR NUMBER.
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-[#A5ADB4]">
-                      We sent a 6-digit code to{" "}
-                      <span className="font-semibold text-white">
-                        {maskPhoneNumber(activePhone)}
-                      </span>
-                      .
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-6 sm:p-8">
-                  <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-dashed border-[#39FF14]/30 bg-[#39FF14]/[0.05] px-4 py-2.5 text-xs text-[#A5ADB4]">
-                    <Info size={14} className="text-[#39FF14]" aria-hidden="true" />
-                    Demo OTP:
-                    <span className="font-mono font-bold tracking-[0.3em] text-[#39FF14]">
-                      {DEMO_OTP}
-                    </span>
-                  </div>
-
-                  <form className="mt-5" onSubmit={handleOtpSubmit} noValidate>
-                    <label
-                      htmlFor="otp-code"
-                      className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#A5ADB4]"
-                    >
-                      6-digit verification code
-                    </label>
-                    <input
-                      id="otp-code"
-                      type="text"
-                      value={otp}
-                      onChange={(event) => {
-                        setOtp(event.target.value.replace(/\D/g, "").slice(0, 6));
-                        if (otpError) setOtpError("");
-                      }}
-                      placeholder="000000"
-                      autoComplete="one-time-code"
-                      inputMode="numeric"
-                      maxLength={6}
-                      autoFocus
-                      aria-invalid={Boolean(otpError)}
-                      className={`mt-2 w-full rounded-2xl border bg-[#080A0B] px-4 py-3.5 text-center font-mono text-2xl font-black tracking-[0.45em] text-white outline-none transition-colors placeholder:text-[#5D6870] ${
-                        otpError
-                          ? "border-red-400/60 focus:border-red-400"
-                          : "border-[#2B3237] focus:border-[#39FF14]"
-                      }`}
-                    />
-                    {otpError ? <FieldError>{otpError}</FieldError> : null}
-                    <button
-                      type="submit"
-                      disabled={otpLoading}
-                      aria-busy={otpLoading}
-                      className="btn-neon mt-5 flex w-full items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm disabled:cursor-not-allowed disabled:opacity-70"
-                    >
-                      {otpLoading ? (
-                        <Loader2 size={17} className="animate-spin" aria-hidden="true" />
-                      ) : (
-                        <ArrowRight size={17} aria-hidden="true" />
-                      )}
-                      {otpLoading ? "Verifying..." : "Verify & Find Bookings"}
-                    </button>
-                  </form>
-
-                  <button
-                    type="button"
-                    onClick={resetToSearch}
-                    className="mt-4 flex w-full items-center justify-center text-xs font-semibold text-[#A5ADB4] transition-colors hover:text-[#39FF14]"
-                  >
-                    Use a different number
-                  </button>
-                </div>
               </div>
             </motion.div>
           ) : null}
